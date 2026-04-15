@@ -1,0 +1,118 @@
+{
+  "analysis_basis": "监测数据显示 namenode 组件的堆内存使用率数值分布在 26.12 至 55.8 之间，均未超过 93% 的上限阈值，且多数类型标记为正常；journalnode 组件的 up_journalnode 指标数值为 61.04，类型显示为突增，虽未超出阈值上限，但存在波动迹象。",
+  "entity_check_res": [
+    {
+      "entity_name": "namenode",
+      "check_feature_num": 2,
+      "alarm_feature_codes": [
+        {
+          "feature_code": "NameNode_Heap_Memory_Usage_Rate",
+          "instance_id": "yes-bigdata-self-hadoop-2:27001"
+        }
+      ],
+      "alarm_feature_num": 1
+    },
+    {
+      "entity_name": "journalnode",
+      "check_feature_num": 1,
+      "alarm_feature_codes": [
+        {
+          "feature_code": "up_journalnode",
+          "instance_id": "yes-bigdata-self-hadoop-2:27003"
+        }
+      ],
+      "alarm_feature_num": 1
+    }
+  ],
+  "is_alarm": true,
+  "feature_limit": [
+    {
+      "feature_code": "NameNode_Heap_Memory_Usage_Rate",
+      "compute_upper_bound": 92.93,
+      "compute_lower_bound": 0.04
+    },
+    {
+      "feature_code": "Hadoop_NameNode_NonDfsUsedSpace",
+      "compute_upper_bound": 87.22,
+      "compute_lower_bound": 9.95
+    },
+    {
+      "feature_code": "up_journalnode",
+      "compute_upper_bound": 93.47,
+      "compute_lower_bound": 5.91
+    }
+  ],
+  "conclusion": "本次巡检2个实体的2个实体特征，其中2个特征存在风险.\n集群整体健康度良好，核心组件内存资源处于安全水位，无紧急报警风险。但鉴于 journalnode 出现指标突增及 namenode 存在内存增长趋势，建议保持持续观察，以防潜在波动扩大。",
+  "analysis_res": [
+    {
+      "entity_name": "namenode",
+      "instance_id": "yes-bigdata-self-hadoop-2:27001",
+      "feature_code": "NameNode_Heap_Memory_Usage_Rate",
+      "alarm_type": "低风险",
+      "alarm_analysis": "实例堆内存使用率数值从 26.12 上升至 37.51，虽类型标记为正常且远未达到 92.93 的上限阈值，但数值呈现上升趋势，存在潜在的资源增长风险，需关注后续变化。"
+    },
+    {
+      "entity_name": "journalnode",
+      "instance_id": "yes-bigdata-self-hadoop-2:27003",
+      "feature_code": "up_journalnode",
+      "alarm_type": "中风险",
+      "alarm_analysis": "实例 up_journalnode 数值为 61.04，虽未超出 93.47 的上限阈值，但类型显示为突增，指标突变可能暗示服务状态存在波动或不稳定因素，需进一步排查。"
+    }
+  ],
+  "abnormalInstances": [
+    {
+      "entity_name": "namenode",
+      "instance_id": "yes-bigdata-self-hadoop-2:27001",
+      "feature_code": "NameNode_Heap_Memory_Usage_Rate",
+      "ip": "192.168.10.178"
+    },
+    {
+      "entity_name": "namenode",
+      "instance_id": "yes-bigdata-self-hadoop-1:27001",
+      "feature_code": "NameNode_Heap_Memory_Usage_Rate",
+      "ip": "192.168.10.177"
+    },
+    {
+      "entity_name": "journalnode",
+      "instance_id": "yes-bigdata-self-hadoop-2:27003",
+      "feature_code": "up_journalnode",
+      "ip": "192.168.10.178"
+    }
+  ],
+  "feature_codes": [
+    "NameNode_Heap_Memory_Usage_Rate",
+    "up_journalnode"
+  ],
+  "timestamp": "2026-04-09 13:59:00",
+  "inspection_info": [
+    {
+      "entity_name": "namenode",
+      "feature_codes": [
+        "NameNode_Heap_Memory_Usage_Rate",
+        "Hadoop_NameNode_NonDfsUsedSpace"
+      ]
+    },
+    {
+      "entity_name": "journalnode",
+      "feature_codes": [
+        "up_journalnode"
+      ]
+    }
+  ],
+  "action_basics": [
+    {
+      "feature_code": "NameNode_Heap_Memory_Usage_Rate",
+      "action_des": "重启HDFS服务，适用于进程异常退出、修改参数后重启以生效等场景",
+      "action_tag": "",
+      "tool_name_cn": "重启HDFS服务",
+      "tool_name_en": "hdfs_restart"
+    },
+    {
+      "feature_code": "up_journalnode",
+      "action_des": "重新启动JournalNode服务，适用于进程异常退出；磁盘空间释放后恢复等场景",
+      "action_tag": "human",
+      "tool_name_cn": "重启JournalNode服务",
+      "tool_name_en": "journalnode_restart"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-04-09 13:59:00",
+  "inspection_info": [
+    {
+      "entity_name": "namenode",
+      "feature_codes": ["NameNode_Heap_Memory_Usage_Rate", "Hadoop_NameNode_NonDfsUsedSpace"]
+    },
+    {
+      "entity_name": "journalnode",
+      "feature_codes": ["up_journalnode"]
+    }
+  ]
+}
